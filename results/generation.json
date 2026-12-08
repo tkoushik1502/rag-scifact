@@ -1,0 +1,176 @@
+{
+  "qwen3-4b-nf4_k0_test": {
+    "n": 300,
+    "format_ok": 0.99,
+    "accuracy": 0.42,
+    "macro_f1": 0.41840394025944944,
+    "per_class": {
+      "SUPPORT": {
+        "precision": 0.5686274509803921,
+        "recall": 0.46774193548387094,
+        "f1": 0.5132743362831858
+      },
+      "CONTRADICT": {
+        "precision": 0.36,
+        "recall": 0.421875,
+        "f1": 0.3884892086330935
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.3416666666666667,
+        "recall": 0.36607142857142855,
+        "f1": 0.353448275862069
+      }
+    },
+    "confusion": {
+      "CONTRADICT -> CONTRADICT": 27,
+      "CONTRADICT -> NOT ENOUGH INFO": 30,
+      "CONTRADICT -> SUPPORT": 7,
+      "NOT ENOUGH INFO -> CONTRADICT": 32,
+      "NOT ENOUGH INFO -> NOT ENOUGH INFO": 41,
+      "NOT ENOUGH INFO -> SUPPORT": 37,
+      "NOT ENOUGH INFO -> UNPARSED": 2,
+      "SUPPORT -> CONTRADICT": 16,
+      "SUPPORT -> NOT ENOUGH INFO": 49,
+      "SUPPORT -> SUPPORT": 58,
+      "SUPPORT -> UNPARSED": 1
+    },
+    "answered_with_citation": 0.0,
+    "invalid_citation_rate": 0.0,
+    "evidence_in_context": 0.0,
+    "accuracy_labelled_evidence_in_context": NaN,
+    "accuracy_labelled_evidence_missing": 0.4521276595744681,
+    "mean_prompt_tokens": 110.69666666666667,
+    "seconds_per_claim": 2.1355669569969176,
+    "output_tokens_per_claim": 82.54333333333334,
+    "peak_vram_gb": 2.717372416
+  },
+  "qwen3-4b-nf4_k3_v2_test": {
+    "n": 300,
+    "format_ok": 1.0,
+    "accuracy": 0.7466666666666667,
+    "macro_f1": 0.7306121201428738,
+    "per_class": {
+      "SUPPORT": {
+        "precision": 0.7290322580645161,
+        "recall": 0.9112903225806451,
+        "f1": 0.8100358422939068
+      },
+      "CONTRADICT": {
+        "precision": 0.6875,
+        "recall": 0.6875,
+        "f1": 0.6875
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.8271604938271605,
+        "recall": 0.5982142857142857,
+        "f1": 0.6943005181347149
+      }
+    },
+    "confusion": {
+      "CONTRADICT -> CONTRADICT": 44,
+      "CONTRADICT -> NOT ENOUGH INFO": 9,
+      "CONTRADICT -> SUPPORT": 11,
+      "NOT ENOUGH INFO -> CONTRADICT": 14,
+      "NOT ENOUGH INFO -> NOT ENOUGH INFO": 67,
+      "NOT ENOUGH INFO -> SUPPORT": 31,
+      "SUPPORT -> CONTRADICT": 6,
+      "SUPPORT -> NOT ENOUGH INFO": 5,
+      "SUPPORT -> SUPPORT": 113
+    },
+    "answered_with_citation": 1.0,
+    "invalid_citation_rate": 0.0,
+    "evidence_in_context": 0.925531914893617,
+    "accuracy_labelled_evidence_in_context": 0.8390804597701149,
+    "accuracy_labelled_evidence_missing": 0.7857142857142857,
+    "mean_prompt_tokens": 1350.4233333333334,
+    "seconds_per_claim": 43.73710348447164,
+    "output_tokens_per_claim": 98.92,
+    "peak_vram_gb": 7.988119552
+  },
+  "qwen3-1.7b_k3_v2_test": {
+    "n": 300,
+    "format_ok": 1.0,
+    "accuracy": 0.59,
+    "macro_f1": 0.4779230163218157,
+    "per_class": {
+      "SUPPORT": {
+        "precision": 0.5988023952095808,
+        "recall": 0.8064516129032258,
+        "f1": 0.6872852233676975
+      },
+      "CONTRADICT": {
+        "precision": 0.625,
+        "recall": 0.078125,
+        "f1": 0.1388888888888889
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.576,
+        "recall": 0.6428571428571429,
+        "f1": 0.6075949367088608
+      }
+    },
+    "confusion": {
+      "CONTRADICT -> CONTRADICT": 5,
+      "CONTRADICT -> NOT ENOUGH INFO": 31,
+      "CONTRADICT -> SUPPORT": 28,
+      "NOT ENOUGH INFO -> CONTRADICT": 1,
+      "NOT ENOUGH INFO -> NOT ENOUGH INFO": 72,
+      "NOT ENOUGH INFO -> SUPPORT": 39,
+      "SUPPORT -> CONTRADICT": 2,
+      "SUPPORT -> NOT ENOUGH INFO": 22,
+      "SUPPORT -> SUPPORT": 100
+    },
+    "answered_with_citation": 1.0,
+    "invalid_citation_rate": 0.0,
+    "evidence_in_context": 0.925531914893617,
+    "accuracy_labelled_evidence_in_context": 0.5689655172413793,
+    "accuracy_labelled_evidence_missing": 0.42857142857142855,
+    "mean_prompt_tokens": 1354.4233333333334,
+    "seconds_per_claim": 4.343935865561168,
+    "output_tokens_per_claim": 116.83,
+    "peak_vram_gb": 6.384049664
+  },
+  "qwen3-4b-nf4_k5_v2_test": {
+    "n": 300,
+    "format_ok": 1.0,
+    "accuracy": 0.7166666666666667,
+    "macro_f1": 0.6942400903780522,
+    "per_class": {
+      "SUPPORT": {
+        "precision": 0.696969696969697,
+        "recall": 0.9274193548387096,
+        "f1": 0.7958477508650518
+      },
+      "CONTRADICT": {
+        "precision": 0.6666666666666666,
+        "recall": 0.625,
+        "f1": 0.6451612903225806
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.8,
+        "recall": 0.5357142857142857,
+        "f1": 0.6417112299465241
+      }
+    },
+    "confusion": {
+      "CONTRADICT -> CONTRADICT": 40,
+      "CONTRADICT -> NOT ENOUGH INFO": 12,
+      "CONTRADICT -> SUPPORT": 12,
+      "NOT ENOUGH INFO -> CONTRADICT": 14,
+      "NOT ENOUGH INFO -> NOT ENOUGH INFO": 60,
+      "NOT ENOUGH INFO -> SUPPORT": 38,
+      "SUPPORT -> CONTRADICT": 6,
+      "SUPPORT -> NOT ENOUGH INFO": 3,
+      "SUPPORT -> SUPPORT": 115
+    },
+    "answered_with_citation": 0.9955555555555555,
+    "invalid_citation_rate": 0.0,
+    "evidence_in_context": 0.9574468085106383,
+    "accuracy_labelled_evidence_in_context": 0.8277777777777777,
+    "accuracy_labelled_evidence_missing": 0.75,
+    "mean_prompt_tokens": 2082.5666666666666,
+    "seconds_per_claim": 27.50616099357605,
+    "output_tokens_per_claim": 101.66,
+    "peak_vram_gb": 4.679391232
+  }
+}

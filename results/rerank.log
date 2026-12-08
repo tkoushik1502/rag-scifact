@@ -1,0 +1,61 @@
+﻿python : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate 
+limits and faster downloads.
+At line:1 char:302
++ ... PlainText' } catch {} } }; python run_rerank.py *> results\rerank.log
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+W1107 18:29:40.467000 30708 torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently 
+not supported in Windows or MacOs.
+hybrid (no rerank) test ndcg@10 0.7611 | mrr@10 0.7259
+
+
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 2953.81it/s]
+minilm-ce: 23M params, scored 100 candidates in 143 ms/query
+
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 3380.11it/s]
+minilm-ce: 23M params, scored 100 candidates in 144 ms/query
+--- minilm-ce: train ndcg@10 (rows: depth N, cols: reranker share)
+N     1.0     0.8     0.6     0.5   
+5     0.7709  0.7715  0.7770  0.7740
+10    0.7599  0.7633  0.7749  0.7793
+20    0.7374  0.7441  0.7679  0.7697
+50    0.7293  0.7414  0.7600  0.7614
+100   0.7241  0.7364  0.7568  0.7614
+best on train: N=10, reranker share 0.5
+
+TEST minilm-ce (N=100, pure)                       ndcg@10 0.6818 | recall@10 0.7972 | mrr@10 0.6525 | vs hybrid -0.0793 (p=0.0000)
+TEST minilm-ce (N=10, share 0.5, tuned)            ndcg@10 0.7514 | recall@10 0.8902 | mrr@10 0.7124 | vs hybrid -0.0097 (p=0.2188)
+     latency: ~144 ms per claim to rerank 100 candidates
+
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 9/201 [00:00<00:03, 50.70it/s]
+Loading weights:  36%|███▋      | 73/201 [00:00<00:00, 309.58it/s]
+Loading weights:  66%|██████▌   | 133/201 [00:00<00:00, 406.26it/s]
+Loading weights:  96%|█████████▌| 193/201 [00:00<00:00, 466.75it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 395.38it/s]
+bge-reranker-base: 278M params, scored 100 candidates in 7302 ms/query
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 9/201 [00:00<00:04, 47.35it/s]
+Loading weights:  42%|████▏     | 84/201 [00:00<00:00, 348.83it/s]
+Loading weights:  71%|███████   | 143/201 [00:00<00:00, 427.45it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 407.20it/s]
+bge-reranker-base: 278M params, scored 100 candidates in 9803 ms/query
+--- bge-reranker-base: train ndcg@10 (rows: depth N, cols: reranker share)
+N     1.0     0.8     0.6     0.5   
+5     0.7914  0.7921  0.8076  0.8108
+10    0.7775  0.7796  0.8027  0.8063
+20    0.7572  0.7595  0.7884  0.7950
+50    0.7425  0.7520  0.7817  0.7939
+100   0.7333  0.7472  0.7737  0.7916
+best on train: N=5, reranker share 0.5
+
+TEST bge-reranker-base (N=100, pure)               ndcg@10 0.7153 | recall@10 0.8403 | mrr@10 0.6826 | vs hybrid -0.0458 (p=0.0009)
+TEST bge-reranker-base (N=5, share 0.5, tuned)     ndcg@10 0.7623 | recall@10 0.8902 | mrr@10 0.7294 | vs hybrid +0.0012 (p=0.8761)
+     latency: ~9803 ms per claim to rerank 100 candidates
+

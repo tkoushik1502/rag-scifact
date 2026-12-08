@@ -1,0 +1,9 @@
+numpy
+regex
+PyStemmer
+requests
+torch
+transformers
+accelerate
+bitsandbytes
+gradio
